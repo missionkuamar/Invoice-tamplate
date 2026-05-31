@@ -1,8 +1,8 @@
-// components/AchievementCard.jsx
+// components/Comp6_AchievementCard.jsx
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const AchievementCard = ({ achievement, index }) => {
+const Comp6_AchievementCard = ({ achievement, index }) => {
   const { name, desc, icon, target, progress, unlocked, reward, color } = achievement;
   const percentage = (progress / target) * 100;
   
@@ -20,19 +20,31 @@ const AchievementCard = ({ achievement, index }) => {
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: index * 0.05 }}
-      whileHover={{ scale: 1.02 }}
-      className={`relative overflow-hidden rounded-xl p-4 transition-all ${
+      whileHover={{ scale: 1.02, y: -3 }}
+      className={`relative overflow-hidden rounded-xl p-4 transition-all cursor-pointer ${
         unlocked 
-          ? `bg-gradient-to-br ${colors[color]} shadow-lg` 
+          ? `bg-gradient-to-br ${colors[color]} shadow-lg shadow-${color}-500/20` 
           : 'bg-black/40 border border-white/10'
       }`}
     >
       {unlocked && (
-        <div className="absolute top-2 right-2 text-2xl animate-bounce">✨</div>
+        <motion.div 
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          className="absolute top-2 right-2 text-2xl animate-bounce"
+        >
+          ✨
+        </motion.div>
       )}
       
       <div className="flex items-start gap-3">
-        <div className="text-4xl">{icon}</div>
+        <motion.div 
+          animate={unlocked ? { rotate: [0, 10, -10, 0] } : {}}
+          transition={{ duration: 0.5 }}
+          className="text-4xl"
+        >
+          {icon}
+        </motion.div>
         <div className="flex-1">
           <div className="flex justify-between items-start">
             <h3 className="font-bold text-white">{name}</h3>
@@ -49,6 +61,7 @@ const AchievementCard = ({ achievement, index }) => {
               <motion.div 
                 initial={{ width: 0 }}
                 animate={{ width: `${percentage}%` }}
+                transition={{ duration: 0.8 }}
                 className={`h-full rounded-full ${unlocked ? 'bg-white' : 'bg-gradient-to-r from-cyan-500 to-purple-500'}`}
               />
             </div>
@@ -59,4 +72,4 @@ const AchievementCard = ({ achievement, index }) => {
   );
 };
 
-export default AchievementCard;
+export default Comp6_AchievementCard;

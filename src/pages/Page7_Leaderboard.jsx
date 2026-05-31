@@ -1,22 +1,20 @@
-// pages/LeaderboardPage.jsx
+// pages/Page7_Leaderboard.jsx
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaCrown, FaMedal, FaUser, FaTrophy } from 'react-icons/fa';
+import { FaCrown, FaMedal, FaUser, FaTrophy, FaArrowUp, FaArrowDown } from 'react-icons/fa';
 
 const leaderboardData = [
-  { rank: 1, name: 'ShadowMaster', level: 42, kills: 2847, wins: 156, kd: 2.47, avatar: '👑', region: 'Global' },
-  { rank: 2, name: 'NeonKnight', level: 38, kills: 2156, wins: 128, kd: 2.21, avatar: '⚔️', region: 'Global' },
-  { rank: 3, name: 'PhantomX', level: 35, kills: 1892, wins: 98, kd: 2.05, avatar: '👻', region: 'Global' },
-  { rank: 4, name: 'DragonBorn', level: 32, kills: 1567, wins: 87, kd: 1.89, avatar: '🐉', region: 'Asia' },
-  { rank: 5, name: 'StealthOps', level: 30, kills: 1345, wins: 76, kd: 1.76, avatar: '🥷', region: 'Europe' },
-  { rank: 6, name: 'CyberGhost', level: 28, kills: 1234, wins: 68, kd: 1.68, avatar: '💀', region: 'America' },
-  { rank: 7, name: 'RazorEdge', level: 26, kills: 1123, wins: 59, kd: 1.59, avatar: '🔪', region: 'Asia' },
-  { rank: 8, name: 'QuantumGamer', level: 24, kills: 987, wins: 52, kd: 1.48, avatar: '⚡', region: 'Europe' },
-  { rank: 9, name: 'Vortex', level: 22, kills: 876, wins: 45, kd: 1.39, avatar: '🌀', region: 'America' },
-  { rank: 10, name: 'Eclipse', level: 20, kills: 765, wins: 38, kd: 1.31, avatar: '🌙', region: 'Global' },
+  { rank: 1, name: 'ShadowMaster', level: 42, kills: 2847, wins: 156, kd: 2.47, avatar: '👑', region: 'Global', trend: 'up' },
+  { rank: 2, name: 'NeonKnight', level: 38, kills: 2156, wins: 128, kd: 2.21, avatar: '⚔️', region: 'Global', trend: 'up' },
+  { rank: 3, name: 'PhantomX', level: 35, kills: 1892, wins: 98, kd: 2.05, avatar: '👻', region: 'Global', trend: 'down' },
+  { rank: 4, name: 'DragonBorn', level: 32, kills: 1567, wins: 87, kd: 1.89, avatar: '🐉', region: 'Asia', trend: 'up' },
+  { rank: 5, name: 'StealthOps', level: 30, kills: 1345, wins: 76, kd: 1.76, avatar: '🥷', region: 'Europe', trend: 'down' },
+  { rank: 6, name: 'CyberGhost', level: 28, kills: 1234, wins: 68, kd: 1.68, avatar: '💀', region: 'America', trend: 'up' },
+  { rank: 7, name: 'RazorEdge', level: 26, kills: 1123, wins: 59, kd: 1.59, avatar: '🔪', region: 'Asia', trend: 'down' },
+  { rank: 8, name: 'QuantumGamer', level: 24, kills: 987, wins: 52, kd: 1.48, avatar: '⚡', region: 'Europe', trend: 'up' },
 ];
 
-const LeaderboardPage = () => {
+const Page7_Leaderboard = () => {
   const [filter, setFilter] = useState('all');
   const [sortBy, setSortBy] = useState('rank');
   
@@ -39,14 +37,14 @@ const LeaderboardPage = () => {
         className="flex justify-between items-center flex-wrap gap-4"
       >
         <div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
             Leaderboard
           </h1>
           <p className="text-gray-500 text-sm">Top players worldwide</p>
         </div>
-        <div className="flex items-center gap-2 bg-yellow-500/20 rounded-full px-4 py-2">
+        <div className="flex items-center gap-2 bg-yellow-500/20 rounded-full px-4 py-2 border border-yellow-500/30">
           <FaTrophy className="text-yellow-500" />
-          <span className="text-sm">Season 1</span>
+          <span className="text-sm font-mono">Season 1</span>
         </div>
       </motion.div>
       
@@ -60,10 +58,13 @@ const LeaderboardPage = () => {
           className="text-center"
         >
           <div className="relative">
-            <div className="w-20 h-20 mx-auto bg-gradient-to-br from-gray-400 to-gray-600 rounded-full flex items-center justify-center text-3xl mb-2">
+            <motion.div 
+              whileHover={{ y: -5 }}
+              className="w-20 h-20 mx-auto bg-gradient-to-br from-gray-400 to-gray-600 rounded-full flex items-center justify-center text-4xl mb-2 shadow-lg"
+            >
               {leaderboardData[1].avatar}
-            </div>
-            <div className="absolute -top-2 -right-2 bg-gray-400 rounded-full w-8 h-8 flex items-center justify-center font-bold">
+            </motion.div>
+            <div className="absolute -top-2 -right-2 bg-gray-400 rounded-full w-8 h-8 flex items-center justify-center font-bold shadow-lg">
               2
             </div>
           </div>
@@ -80,10 +81,13 @@ const LeaderboardPage = () => {
           className="text-center -mt-4"
         >
           <div className="relative">
-            <div className="w-24 h-24 mx-auto bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-4xl mb-2 ring-4 ring-yellow-500/50">
+            <motion.div 
+              whileHover={{ y: -5 }}
+              className="w-24 h-24 mx-auto bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-5xl mb-2 ring-4 ring-yellow-500/50 shadow-xl"
+            >
               {leaderboardData[0].avatar}
-            </div>
-            <div className="absolute -top-3 -right-2 bg-yellow-500 rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg">
+            </motion.div>
+            <div className="absolute -top-3 -right-2 bg-yellow-500 rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg shadow-lg">
               <FaCrown />
             </div>
           </div>
@@ -100,10 +104,13 @@ const LeaderboardPage = () => {
           className="text-center"
         >
           <div className="relative">
-            <div className="w-20 h-20 mx-auto bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-3xl mb-2">
+            <motion.div 
+              whileHover={{ y: -5 }}
+              className="w-20 h-20 mx-auto bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-4xl mb-2 shadow-lg"
+            >
               {leaderboardData[2].avatar}
-            </div>
-            <div className="absolute -top-2 -right-2 bg-orange-500 rounded-full w-8 h-8 flex items-center justify-center font-bold">
+            </motion.div>
+            <div className="absolute -top-2 -right-2 bg-orange-500 rounded-full w-8 h-8 flex items-center justify-center font-bold shadow-lg">
               3
             </div>
           </div>
@@ -117,8 +124,10 @@ const LeaderboardPage = () => {
       <div className="flex flex-wrap gap-3">
         <div className="flex gap-2">
           {regions.map(region => (
-            <button
+            <motion.button
               key={region}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => setFilter(region)}
               className={`px-4 py-2 rounded-lg capitalize transition-all ${
                 filter === region 
@@ -127,29 +136,20 @@ const LeaderboardPage = () => {
               }`}
             >
               {region}
-            </button>
+            </motion.button>
           ))}
         </div>
         
         <div className="flex gap-2 ml-auto">
-          <button
-            onClick={() => setSortBy('rank')}
-            className={`px-4 py-2 rounded-lg transition-all ${sortBy === 'rank' ? 'bg-cyan-600' : 'bg-white/5'}`}
-          >
-            By Rank
-          </button>
-          <button
-            onClick={() => setSortBy('kills')}
-            className={`px-4 py-2 rounded-lg transition-all ${sortBy === 'kills' ? 'bg-cyan-600' : 'bg-white/5'}`}
-          >
-            By Kills
-          </button>
-          <button
-            onClick={() => setSortBy('kd')}
-            className={`px-4 py-2 rounded-lg transition-all ${sortBy === 'kd' ? 'bg-cyan-600' : 'bg-white/5'}`}
-          >
-            By K/D
-          </button>
+          {['rank', 'kills', 'kd'].map(sort => (
+            <button
+              key={sort}
+              onClick={() => setSortBy(sort)}
+              className={`px-4 py-2 rounded-lg capitalize transition-all ${sortBy === sort ? 'bg-cyan-600' : 'bg-white/5'}`}
+            >
+              By {sort}
+            </button>
+          ))}
         </div>
       </div>
       
@@ -164,7 +164,7 @@ const LeaderboardPage = () => {
                 <th className="px-6 py-4 text-left text-sm font-bold">LEVEL</th>
                 <th className="px-6 py-4 text-left text-sm font-bold">KILLS</th>
                 <th className="px-6 py-4 text-left text-sm font-bold">WINS</th>
-                <th className="px-6 py-4 text-left text-sm font-bold">K/D RATIO</th>
+                <th className="px-6 py-4 text-left text-sm font-bold">K/D</th>
                 <th className="px-6 py-4 text-left text-sm font-bold">REGION</th>
               </tr>
             </thead>
@@ -175,7 +175,7 @@ const LeaderboardPage = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className="border-b border-white/5 hover:bg-white/5 transition-all"
+                  className="border-b border-white/5 hover:bg-white/5 transition-all cursor-pointer"
                 >
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
@@ -183,11 +183,15 @@ const LeaderboardPage = () => {
                       {player.rank === 2 && <FaMedal className="text-gray-400" />}
                       {player.rank === 3 && <FaMedal className="text-orange-500" />}
                       <span className="font-bold">#{player.rank}</span>
+                      {player.trend === 'up' ? 
+                        <FaArrowUp className="text-green-500 text-xs" /> : 
+                        <FaArrowDown className="text-red-500 text-xs" />
+                      }
                     </div>
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full flex items-center justify-center">
+                      <div className="w-8 h-8 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full flex items-center justify-center shadow">
                         {player.avatar}
                       </div>
                       <span className="font-bold">{player.name}</span>
@@ -210,13 +214,19 @@ const LeaderboardPage = () => {
       </div>
       
       {/* Your Rank Card */}
-      <div className="bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-xl p-4 border border-cyan-500/20">
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-xl p-4 border border-cyan-500/20"
+      >
         <div className="flex justify-between items-center flex-wrap gap-4">
           <div className="flex items-center gap-3">
             <FaUser className="text-cyan-400 text-2xl" />
             <div>
               <div className="text-sm text-gray-400">YOUR RANK</div>
-              <div className="font-bold text-xl">#247</div>
+              <div className="font-bold text-2xl bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+                #247
+              </div>
             </div>
           </div>
           <div className="text-right">
@@ -224,9 +234,9 @@ const LeaderboardPage = () => {
             <div className="text-xs text-cyan-400">47 kills needed</div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };
 
-export default LeaderboardPage;
+export default Page7_Leaderboard;

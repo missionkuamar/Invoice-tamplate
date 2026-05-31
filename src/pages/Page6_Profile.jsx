@@ -1,19 +1,19 @@
-// pages/ProfilePage.jsx
+// pages/Page6_Profile.jsx
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaEdit, FaCamera, FaTrophy, FaCalendar, FaMapMarker } from 'react-icons/fa';
+import { FaEdit, FaCamera, FaTrophy, FaCalendar, FaMapMarker, FaMedal } from 'react-icons/fa';
 
-const ProfilePage = ({ playerData, setPlayerData }) => {
+const Page6_Profile = ({ playerData, setPlayerData }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [profile, setProfile] = useState(() => {
     const saved = localStorage.getItem('profile');
     return saved ? JSON.parse(saved) : {
-      name: 'Ghost_404',
-      rank: 'Diamond',
+      name: 'CyberGhost',
+      rank: 'Diamond I',
       joinDate: '2024-01-15',
       location: 'Neon City',
       bio: 'Professional gamer | Streamer | Content Creator',
-      avatar: '🎮'
+      avatar: '👻'
     };
   });
   
@@ -34,17 +34,19 @@ const ProfilePage = ({ playerData, setPlayerData }) => {
         className="flex justify-between items-center flex-wrap gap-4"
       >
         <div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
             Player Profile
           </h1>
           <p className="text-gray-500 text-sm">Manage your gaming identity</p>
         </div>
-        <button
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
           onClick={() => isEditing ? saveProfile() : setIsEditing(true)}
           className="px-4 py-2 bg-gradient-to-r from-cyan-600 to-purple-600 rounded-lg flex items-center gap-2"
         >
           <FaEdit /> {isEditing ? 'Save Profile' : 'Edit Profile'}
-        </button>
+        </motion.button>
       </motion.div>
       
       {/* Profile Card */}
@@ -53,11 +55,14 @@ const ProfilePage = ({ playerData, setPlayerData }) => {
           {/* Avatar Section */}
           <div className="text-center">
             <div className="relative inline-block">
-              <div className="w-32 h-32 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-2xl flex items-center justify-center text-6xl">
+              <motion.div 
+                whileHover={{ rotate: 10 }}
+                className="w-32 h-32 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-2xl flex items-center justify-center text-6xl shadow-xl"
+              >
                 {profile.avatar}
-              </div>
+              </motion.div>
               {isEditing && (
-                <button className="absolute bottom-0 right-0 bg-black/80 p-2 rounded-full">
+                <button className="absolute bottom-0 right-0 bg-black/80 p-2 rounded-full border border-cyan-500">
                   <FaCamera className="text-cyan-400" />
                 </button>
               )}
@@ -67,12 +72,12 @@ const ProfilePage = ({ playerData, setPlayerData }) => {
                 type="text"
                 value={profile.avatar}
                 onChange={(e) => setProfile({...profile, avatar: e.target.value})}
-                className="mt-3 bg-white/10 rounded px-3 py-1 text-center"
+                className="mt-3 bg-white/10 rounded px-3 py-1 text-center w-full"
                 placeholder="Avatar emoji"
               />
             ) : (
-              <div className="mt-3 px-3 py-1 bg-cyan-500/20 rounded-full inline-block">
-                <span className="text-cyan-400 text-sm">Level {playerData.level}</span>
+              <div className="mt-3 px-3 py-1 bg-cyan-500/20 rounded-full inline-block border border-cyan-500/30">
+                <span className="text-cyan-400 text-sm font-mono">LVL {playerData.level}</span>
               </div>
             )}
           </div>
@@ -84,15 +89,17 @@ const ProfilePage = ({ playerData, setPlayerData }) => {
                 type="text"
                 value={profile.name}
                 onChange={(e) => setProfile({...profile, name: e.target.value})}
-                className="text-2xl font-bold bg-white/10 rounded px-3 py-1 w-full"
+                className="text-2xl md:text-3xl font-bold bg-white/10 rounded px-3 py-1 w-full"
               />
             ) : (
-              <h2 className="text-2xl font-bold">{profile.name}</h2>
+              <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+                {profile.name}
+              </h2>
             )}
             
             <div className="grid md:grid-cols-2 gap-4">
               <div className="flex items-center gap-2">
-                <FaTrophy className="text-yellow-500" />
+                <FaMedal className="text-yellow-500" />
                 <span className="text-gray-400">Rank:</span>
                 {isEditing ? (
                   <select 
@@ -100,13 +107,8 @@ const ProfilePage = ({ playerData, setPlayerData }) => {
                     onChange={(e) => setProfile({...profile, rank: e.target.value})}
                     className="bg-white/10 rounded px-2 py-1"
                   >
-                    <option>Bronze</option>
-                    <option>Silver</option>
-                    <option>Gold</option>
-                    <option>Platinum</option>
-                    <option>Diamond</option>
-                    <option>Master</option>
-                    <option>Grandmaster</option>
+                    <option>Bronze III</option><option>Silver I</option><option>Gold III</option>
+                    <option>Platinum I</option><option>Diamond I</option><option>Master</option>
                   </select>
                 ) : (
                   <span className="text-cyan-400">{profile.rank}</span>
@@ -151,51 +153,55 @@ const ProfilePage = ({ playerData, setPlayerData }) => {
       
       {/* Stats Grid */}
       <div className="grid md:grid-cols-4 gap-4">
-        <div className="bg-white/5 rounded-xl p-4 text-center">
-          <div className="text-2xl mb-1">💀</div>
-          <div className="text-2xl font-bold text-red-400">{playerData.kills}</div>
-          <div className="text-xs text-gray-500">Total Kills</div>
-        </div>
-        <div className="bg-white/5 rounded-xl p-4 text-center">
-          <div className="text-2xl mb-1">📊</div>
-          <div className="text-2xl font-bold text-cyan-400">{kdRatio}</div>
-          <div className="text-xs text-gray-500">K/D Ratio</div>
-        </div>
-        <div className="bg-white/5 rounded-xl p-4 text-center">
-          <div className="text-2xl mb-1">🏆</div>
-          <div className="text-2xl font-bold text-yellow-400">{playerData.wins}</div>
-          <div className="text-xs text-gray-500">Total Wins</div>
-        </div>
-        <div className="bg-white/5 rounded-xl p-4 text-center">
-          <div className="text-2xl mb-1">📈</div>
-          <div className="text-2xl font-bold text-green-400">{winRate}%</div>
-          <div className="text-xs text-gray-500">Win Rate</div>
-        </div>
+        {[
+          { icon: '💀', label: 'KILLS', value: playerData.kills, color: 'red' },
+          { icon: '📊', label: 'K/D', value: kdRatio, color: 'cyan' },
+          { icon: '🏆', label: 'WINS', value: playerData.wins, color: 'yellow' },
+          { icon: '📈', label: 'WIN RATE', value: `${winRate}%`, color: 'green' },
+        ].map((stat, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.1 }}
+            whileHover={{ y: -5 }}
+            className={`bg-gradient-to-br from-${stat.color}-500/20 to-purple-500/20 rounded-xl p-4 text-center border border-${stat.color}-500/30`}
+          >
+            <div className="text-3xl mb-2">{stat.icon}</div>
+            <div className="text-2xl font-bold text-white">{stat.value}</div>
+            <div className="text-xs text-gray-400">{stat.label}</div>
+          </motion.div>
+        ))}
       </div>
       
-      {/* Equipment / Loadout */}
+      {/* Equipment */}
       <div className="bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-xl rounded-2xl p-6 border border-white/10">
-        <h2 className="text-xl font-bold mb-4">⚔️ CURRENT LOADOUT</h2>
+        <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
+          <span>⚔️</span> CURRENT LOADOUT
+        </h2>
         <div className="grid md:grid-cols-3 gap-4">
-          <div className="bg-black/40 rounded-xl p-3 text-center">
-            <div className="text-3xl mb-2">🔫</div>
-            <div className="font-bold">Neon Striker</div>
-            <div className="text-xs text-gray-500">Primary Weapon</div>
-          </div>
-          <div className="bg-black/40 rounded-xl p-3 text-center">
-            <div className="text-3xl mb-2">🗡️</div>
-            <div className="font-bold">Shadow Blade</div>
-            <div className="text-xs text-gray-500">Melee Weapon</div>
-          </div>
-          <div className="bg-black/40 rounded-xl p-3 text-center">
-            <div className="text-3xl mb-2">🛡️</div>
-            <div className="font-bold">Phantom Shield</div>
-            <div className="text-xs text-gray-500">Special Ability</div>
-          </div>
+          {[
+            { icon: '🔫', name: 'Neon Striker', type: 'Primary Weapon', color: 'cyan' },
+            { icon: '🗡️', name: 'Shadow Blade', type: 'Melee Weapon', color: 'purple' },
+            { icon: '🛡️', name: 'Phantom Shield', type: 'Special Ability', color: 'pink' },
+          ].map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: i * 0.1 }}
+              whileHover={{ scale: 1.02 }}
+              className={`bg-${item.color}-500/10 rounded-xl p-4 text-center border border-${item.color}-500/30`}
+            >
+              <div className="text-4xl mb-2">{item.icon}</div>
+              <div className="font-bold">{item.name}</div>
+              <div className="text-xs text-gray-400">{item.type}</div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </div>
   );
 };
 
-export default ProfilePage;
+export default Page6_Profile;

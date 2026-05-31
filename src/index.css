@@ -27,7 +27,12 @@
     50% { opacity: 0.8; filter: blur(12px); }
   }
   
-  @keyframes slide-in {
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  
+  @keyframes slideIn {
     from {
       opacity: 0;
       transform: translateX(100px);
@@ -38,6 +43,11 @@
     }
   }
   
+  @keyframes pulse-scale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  
   .animate-float {
     animation: float 3s ease-in-out infinite;
   }
@@ -46,8 +56,16 @@
     animation: glow 2s ease-in-out infinite;
   }
   
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+  
   .animate-slide-in {
-    animation: slide-in 0.3s ease-out;
+    animation: slideIn 0.3s ease-out;
+  }
+  
+  .animate-pulse-scale {
+    animation: pulse-scale 1s ease-in-out infinite;
   }
 }
 
@@ -59,11 +77,16 @@
 
 ::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(to bottom, #00ffff, #ff00ff);
   border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #00ccff, #ff00cc);
 }
 
 /* Selection */
@@ -75,4 +98,11 @@
 /* Remove tap highlight on mobile */
 * {
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
 }
