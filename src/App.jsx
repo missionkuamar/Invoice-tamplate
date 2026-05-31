@@ -1,45 +1,38 @@
-import React, { useState, useContext } from 'react';
+// src/App.jsx
+import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import { Toaster } from 'react-hot-toast';
-import { Menu } from 'lucide-react';
-import Navbar from './components/Navbar';
-import Sidebar from './components/Sidebar';
-import HomePage from './pages/HomePage';
-import DashboardPage from './pages/DashboardPage';
-import AnalyticsPage from './pages/AnalyticsPage';
-import ReelsPage from './pages/ReelsPage';
-import AIWorkflowPage from './pages/AIWorkflowPage';
-import CollaborationsPage from './pages/CollaborationsPage';
-import SettingsPage from './pages/SettingsPage';
-import { ThemeContext } from './contexts/ThemeContext';
+import { ThemeProvider } from './contexts/ThemeContext';
+import { DataProvider } from './contexts/DataContext';
+import Layout from './components/Layout';
+import Dashboard from './pages/Dashboard';
+import InstagramAnalytics from './pages/InstagramAnalytics';
+import YouTubeAnalytics from './pages/YouTubeAnalytics';
+import ViralReels from './pages/ViralReels';
+import AIWorkflow from './pages/AIWorkflow';
+import BrandCollaborations from './pages/BrandCollaborations';
+import ContentCalendar from './pages/ContentCalendar';
+import AudienceInsights from './pages/AudienceInsights';
+import Settings from './pages/Settings';
 
 function App() {
-  const { currentTheme, themes } = useContext(ThemeContext);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-
   return (
-    <div className={`min-h-screen ${themes[currentTheme].bg} ${themes[currentTheme].text}`}>
-      <Toaster position="top-right" />
-      <Navbar />
-      <button
-        onClick={() => setSidebarOpen(true)}
-        className="md:hidden fixed bottom-4 right-4 z-50 p-3 bg-purple-600 text-white rounded-full shadow-lg"
-      >
-        <Menu className="w-5 h-5" />
-      </button>
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <ThemeProvider>
+      <DataProvider>
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/analytics" element={<AnalyticsPage />} />
-          <Route path="/reels" element={<ReelsPage />} />
-          <Route path="/ai-workflow" element={<AIWorkflowPage />} />
-          <Route path="/collaborations" element={<CollaborationsPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="instagram" element={<InstagramAnalytics />} />
+            <Route path="youtube" element={<YouTubeAnalytics />} />
+            <Route path="reels" element={<ViralReels />} />
+            <Route path="ai-workflow" element={<AIWorkflow />} />
+            <Route path="collaborations" element={<BrandCollaborations />} />
+            <Route path="calendar" element={<ContentCalendar />} />
+            <Route path="insights" element={<AudienceInsights />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
         </Routes>
-      </main>
-    </div>
+      </DataProvider>
+    </ThemeProvider>
   );
 }
 

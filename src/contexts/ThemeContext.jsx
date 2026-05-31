@@ -1,78 +1,74 @@
-import React, { createContext, useState, useEffect } from 'react';
-
-export const ThemeContext = createContext();
+// src/contexts/ThemeContext.jsx
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const themes = {
-  default: {
-    primary: 'from-purple-600 to-pink-600',
-    secondary: 'from-blue-600 to-cyan-600',
-    accent: 'from-orange-500 to-red-500',
-    bg: 'bg-gray-50',
-    card: 'bg-white',
-    text: 'text-gray-900'
-  },
   dark: {
-    primary: 'from-indigo-600 to-purple-600',
-    secondary: 'from-cyan-600 to-blue-600',
-    accent: 'from-red-500 to-pink-500',
-    bg: 'bg-gray-900',
-    card: 'bg-gray-800',
-    text: 'text-white'
+    name: 'Dark',
+    primary: 'from-gray-800 to-gray-900',
+    accent: 'from-purple-600 to-pink-600',
+    card: 'bg-gray-800/50',
+    text: 'text-white',
+    border: 'border-gray-700'
   },
-  ocean: {
-    primary: 'from-teal-500 to-blue-600',
-    secondary: 'from-cyan-500 to-teal-500',
-    accent: 'from-emerald-500 to-teal-500',
-    bg: 'bg-gradient-to-br from-teal-50 to-blue-50',
-    card: 'bg-white/90',
-    text: 'text-gray-800'
+  light: {
+    name: 'Light',
+    primary: 'from-gray-50 to-gray-100',
+    accent: 'from-purple-500 to-pink-500',
+    card: 'bg-white',
+    text: 'text-gray-900',
+    border: 'border-gray-200'
+  },
+  cyberpunk: {
+    name: 'Cyberpunk',
+    primary: 'from-cyan-900 to-purple-900',
+    accent: 'from-cyan-400 to-purple-500',
+    card: 'bg-black/50 backdrop-blur',
+    text: 'text-cyan-400',
+    border: 'border-cyan-500/30'
   },
   sunset: {
-    primary: 'from-orange-500 to-red-600',
-    secondary: 'from-pink-500 to-orange-500',
-    accent: 'from-yellow-500 to-orange-500',
-    bg: 'bg-gradient-to-br from-orange-50 to-pink-50',
-    card: 'bg-white/90',
-    text: 'text-gray-800'
+    name: 'Sunset',
+    primary: 'from-orange-900 to-red-900',
+    accent: 'from-orange-400 to-red-500',
+    card: 'bg-orange-900/30 backdrop-blur',
+    text: 'text-orange-100',
+    border: 'border-orange-500/30'
   },
   forest: {
-    primary: 'from-green-600 to-emerald-600',
-    secondary: 'from-emerald-500 to-green-500',
-    accent: 'from-lime-500 to-green-500',
-    bg: 'bg-gradient-to-br from-green-50 to-emerald-50',
-    card: 'bg-white/90',
-    text: 'text-gray-800'
+    name: 'Forest',
+    primary: 'from-emerald-900 to-teal-900',
+    accent: 'from-emerald-400 to-teal-500',
+    card: 'bg-emerald-900/30 backdrop-blur',
+    text: 'text-emerald-100',
+    border: 'border-emerald-500/30'
   }
 };
 
+const ThemeContext = createContext();
+
+export const useTheme = () => useContext(ThemeContext);
+
 export const ThemeProvider = ({ children }) => {
-  const [currentTheme, setCurrentTheme] = useState('default');
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [currentTheme, setCurrentTheme] = useState(() => {
+    const saved = localStorage.getItem('creatorTheme');
+    return saved || 'dark';
+  });
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) setCurrentTheme(savedTheme);
-    
-    const savedDark = localStorage.getItem('darkMode');
-    if (savedDark) setIsDarkMode(JSON.parse(savedDark));
-  }, []);
-
-  useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
+    localStorage.setItem('creatorTheme', currentTheme);
+    document.documentElement.className = currentTheme === 'light' ? 'light' : currentTheme;
+    if (currentTheme === 'light') {
+      document.documentElement.classList.add('light');
     } else {
-      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.remove('light');
+      document.documentElement.classList.add(currentTheme);
     }
-    localStorage.setItem('darkMode', JSON.stringify(isDarkMode));
-  }, [isDarkMode]);
+  }, [currentTheme]);
 
-  const changeTheme = (themeName) => {
-    setCurrentTheme(themeName);
-    localStorage.setItem('theme', themeName);
-  };
+  const themeStyles = themes[currentTheme] || themes.dark;
 
   return (
-    <ThemeContext.Provider value={{ themes, currentTheme, changeTheme, isDarkMode, setIsDarkMode }}>
+    <ThemeContext.Provider value={{ currentTheme, setCurrentTheme, themeStyles, themes }}>
       {children}
     </ThemeContext.Provider>
   );
