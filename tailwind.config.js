@@ -7,12 +7,17 @@ export default {
   ],
   theme: {
     extend: {
-      animation: {
-        'spin-slow': 'spin 8s linear infinite',
-      },
       fontFamily: {
-        'orbitron': ['Orbitron', 'monospace'],
+        'press-start': ['"Press Start 2P"', 'cursive'],
+        'silkscreen': ['Silkscreen', 'cursive'],
+        'vt323': ['VT323', 'monospace'],
       },
+      animation: {
+        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      },
+      backgroundImage: {
+        'radial-gradient': 'radial-gradient(circle at center, var(--tw-gradient-stops))',
+      }
     },
   },
   plugins: [],
