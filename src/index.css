@@ -1,107 +1,23 @@
-/* index.css - Modern Premium Styles */
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  html {
-    font-family: 'Inter', sans-serif;
-    scroll-behavior: smooth;
+    @apply transition-colors duration-200;
   }
   
   body {
-    background: #0a0a0a;
+    @apply bg-gray-50 dark:bg-gray-900;
   }
 }
 
-/* Glass Effect Premium */
-.glass-premium {
-  background: rgba(15, 25, 35, 0.4);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 255, 255, 0.15);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-}
-
-.glass-premium:hover {
-  border-color: rgba(0, 255, 255, 0.4);
-  box-shadow: 0 8px 32px rgba(0, 255, 255, 0.1);
-}
-
-/* Animated Gradient Border */
-.animated-border {
-  position: relative;
-  background: linear-gradient(135deg, #0a0a0a, #0f1520);
-  border-radius: 1rem;
-}
-
-.animated-border::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  background: linear-gradient(90deg, #00ffff, #ff00ff, #00ffff);
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 0.3s;
-  z-index: -1;
-}
-
-.animated-border:hover::before {
-  opacity: 1;
-  animation: borderRotate 3s linear infinite;
-}
-
-@keyframes borderRotate {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-/* Floating Animation */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-.float-animation {
-  animation: float 4s ease-in-out infinite;
-}
-
-/* Glow Text */
-.glow-text {
-  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5), 0 0 20px rgba(0, 255, 255, 0.3);
-}
-
-/* Smooth Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0f1520;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #00ffff, #ff00ff);
-  border-radius: 10px;
-}
-
-/* Morphing Blob */
-@keyframes morphBlob {
-  0%, 100% {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+@layer components {
+  .glass-card {
+    @apply bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg border border-white/20 dark:border-gray-700/50;
   }
-  50% {
-    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent;
   }
-}
-
-.morph-blob {
-  animation: morphBlob 8s ease-in-out infinite;
 }
